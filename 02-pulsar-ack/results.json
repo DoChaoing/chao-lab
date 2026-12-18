@@ -1,0 +1,86 @@
+{
+  "none": {
+    "counts": [
+      1,
+      2,
+      3
+    ],
+    "trace": [
+      [
+        "before_exit",
+        "08051000",
+        "op-1",
+        "created"
+      ],
+      [
+        "redelivery",
+        "08051000",
+        "op-1",
+        "created"
+      ],
+      [
+        "republish",
+        "08051001",
+        "op-1",
+        "created"
+      ]
+    ],
+    "exit_code": 73
+  },
+  "message": {
+    "counts": [
+      1,
+      1,
+      2
+    ],
+    "trace": [
+      [
+        "before_exit",
+        "08071000",
+        "op-1",
+        "created"
+      ],
+      [
+        "redelivery",
+        "08071000",
+        "op-1",
+        "reused"
+      ],
+      [
+        "republish",
+        "08071001",
+        "op-1",
+        "created"
+      ]
+    ],
+    "exit_code": 73
+  },
+  "operation": {
+    "counts": [
+      1,
+      1,
+      1
+    ],
+    "trace": [
+      [
+        "before_exit",
+        "08091000",
+        "op-1",
+        "created"
+      ],
+      [
+        "redelivery",
+        "08091000",
+        "op-1",
+        "reused"
+      ],
+      [
+        "republish",
+        "08091001",
+        "op-1",
+        "reused"
+      ]
+    ],
+    "exit_code": 73
+  }
+}

@@ -17,8 +17,16 @@ python3 01-agent-retry/test_recovery.py -v
 
 Python 3.9+，只用标准库。临时 SQLite 数据库在运行结束后删除。无需网络、模型密钥或实际工单服务。
 
-下一步想验证：如果把进程退出点移动到 Pulsar 消费者写完工单、尚未 ACK 的位置，重投与重新规划的操作 ID 能否保持一致？
+## 02 / Pulsar 重投和应用补发
+
+**[工单已经提交，消费者在 ACK 前退出](02-pulsar-ack/README.md)**
+
+独立消费者进程写完 SQLite 后直接退出，替代消费者从原订阅收取未确认的消息。随后生产者补发相同操作。三组实验都处理了三次，工单却分别有 3、2、1 张。用 [9 条实际消费记录](02-pulsar-ack/results.json) 找出这两种重复的区别。
+
+需要 Docker、Python 3.9 和空闲的本机 6650 端口。复现步骤见实验报告。
 
 ## 同步博客（维护者）
 
 当 `chaoblog` 与本仓库位于同一父目录时，测试通过后执行 `python3 01-agent-retry/export_blog.py`。它会覆盖博客里的第一期文章、两份 Python 源文件以及首页的实验数据快照。检查改动后单独构建 Hexo；读者运行实验无需此步骤。
+
+第二期执行 `python3 02-pulsar-ack/export_blog.py` 导出已记录的报告和数据。复现实验请另存到 `my-run.json`；只有更新文章里的消息 ID 后再替换 `results.json`，避免原始记录与文字脱节。
