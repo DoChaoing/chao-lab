@@ -1,0 +1,35 @@
+name: Lab checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.9", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python 01-agent-retry/lab.py
+      - run: python 01-agent-retry/test_recovery.py -v
+      - run: python 02-pulsar-ack/check_trace.py 02-pulsar-ack/results.json
+  broker:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.9"
+      - run: python -m pip install -r 02-pulsar-ack/requirements.txt
+      - run: sh 02-pulsar-ack/run.sh > "$RUNNER_TEMP/replay.json"
+      - run: python 02-pulsar-ack/check_trace.py "$RUNNER_TEMP/replay.json"
